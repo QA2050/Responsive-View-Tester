@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidUserConfig(data) {
+      return data.userId is string && 
+             data.userId == request.auth.uid &&
+             data.devices is list;
+    }
+
+    match /userConfigs/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidUserConfig(request.resource.data);
+      allow delete: if isOwner(userId);
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "UserConfig": {
+      "title": "User Configuration",
+      "description": "Stores the user's custom device configurations and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The unique ID of the user." },
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "width": { "type": "number" },
+              "height": { "type": "number" },
+              "type": { "type": "string", "enum": ["mobile", "tablet", "desktop"] },
+              "isRotated": { "type": "boolean" }
+            }
+          }
+        },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "devices"]
+    }
+  },
+  "firestore": {
+    "/userConfigs/{userId}": {
+      "schema": "UserConfig",
+      "description": "User-specific configurations."
+    }
+  }
+}
